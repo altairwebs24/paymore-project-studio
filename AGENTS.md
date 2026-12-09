@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep public pages as TanStack file routes with shared site presentation in `src/components` and business content in `src/lib`, so routes retain independent metadata and navigation remains typed.

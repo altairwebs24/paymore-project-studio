@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+import { HomePage } from "@/components/paymore-site";
+import { SITE_MEDIA } from "@/lib/site-content";
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Paymore Projects | Decking, Pergolas & Home Finishes" },
+      {
+        name: "description",
+        content:
+          "Thoughtful decks, pergolas and finishing touches for Johannesburg homes. Explore Paymore Projects and plan your next space.",
+      },
+      { property: "og:title", content: "Paymore Projects | Spaces Made for Living" },
+      {
+        property: "og:description",
+        content: "Decking, pergolas and considered finishes for spaces that feel like home.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: SITE_MEDIA.heroVideo.poster },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SITE_MEDIA.heroVideo.poster },
+    ],
+  }),
+  component: HomePage,
+});

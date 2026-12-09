@@ -1,0 +1,1 @@
+CREATE POLICY "Paymore Projects public media read" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'paymore-projects-media');
